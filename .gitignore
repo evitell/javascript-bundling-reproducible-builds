@@ -1,4 +1,8 @@
 __pycache__
 github_stats/token.txt
 data/
+data*/
 result
+.ipynb_checkpoints/
+Untitled*
+
