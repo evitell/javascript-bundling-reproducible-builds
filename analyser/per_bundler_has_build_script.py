@@ -6,6 +6,26 @@ BUNDER_NAMES = (
 )
 
 
+NONREP_PATHS_NPM = [
+    #  'data/gh_diffoscope/67_@jridgewell__slash__trace-mapping.json',
+    #  'data/gh_diffoscope/133_@jridgewell__slash__sourcemap-codec.json',
+    #  'data/gh_diffoscope/138_@jridgewell__slash__gen-mapping.json',
+    #  'data/gh_diffoscope/678_@jridgewell__slash__source-map.json',
+    'data/gh_diffoscope/499_escodegen.json',
+    'data/gh_diffoscope/551_jsdom.json',
+    'data/gh_diffoscope/561_nth-check.json',
+    'data/gh_diffoscope/755_protobufjs.json'
+]
+
+NONREP_PATHS_GITHUB = [
+    'data/github_projects/5_30-seconds-of-code.json',
+    'data/github_projects/298_cz-cli.json',
+    'data/github_projects/201_react-native-web.json',
+    'data/github_projects/216_jsdom.json',
+    # 'data/github_projects/280_FreeTube.json'
+]
+
+
 def get_scripts(bdata_b):
     pkg_j = bdata_b["package_json"]
 
@@ -86,6 +106,8 @@ def count(d):
     bs_data["any_bundler"] = {"repro": 0, "nonrepro": 0}
 
     for f in get_all_json_files(d):
+        if f == 'data/github_projects/280_FreeTube.json':
+            continue
         # print(f)
         data = analyse_utils.read_json(f)
         # print(type(data))
@@ -96,7 +118,8 @@ def count(d):
         s = str(diff)
         assert (type(diff) is dict)
         diff_size = len(list(diff.keys()))
-        reproducible = diff_size == 0
+        # reproducible = diff_size == 0
+        reproducible = not f in NONREP_PATHS_NPM + NONREP_PATHS_GITHUB
         dev_deps1, dev_deps2 = get_dev_deps(data)
         # print(dev_deps1, dev_deps2)
         bundlers_b1 = filter_bunder_deps(dev_deps1)
